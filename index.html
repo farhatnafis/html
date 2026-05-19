@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>বাংলা ব্যাকরণ গাইড | বিনামূল্যে ডাউনলোড করুন</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Bengali:wght@400;600;700;900&family=Noto+Sans+Bengali:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green: #1a6b3c;
+      --red: #c1121f;
+      --gold: #d4a017;
+      --cream: #fdf8f0;
+      --dark: #0d1b0f;
+      --mid: #2d5a3d;
+      --light-green: #e8f5ee;
+      --text: #1a2e1d;
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0d1b0f 0%, #1a6b3c 45%, #0d3320 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Decorative pattern */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(212,160,23,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(193,18,31,0.12) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(212,160,23,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(212,160,23,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* Floating Bengali letters */
+    .float-letter {
+      position: absolute;
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      color: rgba(212,160,23,0.08);
+      line-height: 1;
+      pointer-events: none;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(110vh) rotate(0deg);   opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.6; }
+      100% { transform: translateY(-20vh) rotate(20deg);  opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 2rem;
+      max-width: 900px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(212,160,23,0.2);
+      border: 1px solid rgba(212,160,23,0.5);
+      color: var(--gold);
+      font-size: .85rem;
+      letter-spacing: .15em;
+      padding: .4rem 1.2rem;
+      border-radius: 100px;
+      margin-bottom: 1.8rem;
+      animation: fadeDown .8s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: clamp(2.6rem, 7vw, 5.5rem);
+      color: #fff;
+      line-height: 1.15;
+      animation: fadeDown .9s .1s ease both;
+    }
+
+    .hero-title span {
+      color: var(--gold);
+      position: relative;
+      display: inline-block;
+    }
+    .hero-title span::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--red));
+      border-radius: 2px;
+    }
+
+    .hero-author {
+      font-size: 1rem;
+      color: rgba(255,255,255,.65);
+      margin: .8rem 0 0;
+      letter-spacing: .04em;
+      animation: fadeDown .95s .18s ease both;
+    }
+    .hero-author strong {
+      color: var(--gold);
+      font-weight: 700;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.35rem);
+      color: rgba(255,255,255,.75);
+      margin: 1.4rem auto 0;
+      max-width: 680px;
+      line-height: 1.8;
+      animation: fadeDown 1s .2s ease both;
+    }
+
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      margin: 2.5rem 0;
+      animation: fadeDown 1s .35s ease both;
+      flex-wrap: wrap;
+    }
+
+    .hero-stat {
+      text-align: center;
+    }
+    .hero-stat .num {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: var(--gold);
+    }
+    .hero-stat .label {
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      margin-top: .2rem;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeDown 1s .45s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: linear-gradient(135deg, var(--gold), #e8b520);
+      color: #0d1b0f;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: .9rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 24px rgba(212,160,23,0.4);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(212,160,23,0.6);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: .6rem;
+      background: transparent;
+      color: #fff;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      padding: .9rem 2.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      border: 2px solid rgba(255,255,255,.35);
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-secondary:hover {
+      border-color: rgba(255,255,255,.7);
+      background: rgba(255,255,255,.07);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.4);
+      font-size: .75rem;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+    .scroll-hint .arrow { font-size: 1.2rem; }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 5rem 1.5rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-tag {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      color: var(--green);
+      text-transform: uppercase;
+      margin-bottom: .8rem;
+    }
+
+    .section-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--dark);
+      line-height: 1.25;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: #4a6550;
+      max-width: 640px;
+      line-height: 1.85;
+    }
+
+    /* ── ABOUT BAND ── */
+    .about-band {
+      background: #fff;
+      border-top: 4px solid var(--gold);
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .book-visual {
+      position: relative;
+    }
+
+    .book-cover {
+      background: linear-gradient(145deg, #1a6b3c, #0d3320);
+      border-radius: 12px 4px 4px 12px;
+      padding: 3rem 2.5rem;
+      box-shadow: -8px 8px 0 #d4a017, 0 20px 60px rgba(13,27,15,.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .book-cover::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 18px;
+      background: linear-gradient(90deg, #0d1b0f, rgba(0,0,0,.3));
+      border-radius: 12px 0 0 12px;
+    }
+    .book-cover-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: 1.9rem;
+      color: #fff;
+      line-height: 1.3;
+      margin-bottom: .8rem;
+    }
+    .book-cover-sub {
+      color: var(--gold);
+      font-size: .9rem;
+      margin-bottom: 1.8rem;
+    }
+    .book-cover-lines {
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+    .book-line {
+      height: 2px;
+      background: rgba(212,160,23,.4);
+      border-radius: 2px;
+    }
+    .book-line:nth-child(2) { width: 80%; }
+    .book-line:nth-child(3) { width: 60%; }
+    .book-badge-free {
+      position: absolute;
+      top: 1.5rem; right: 1.5rem;
+      background: var(--red);
+      color: #fff;
+      font-weight: 700;
+      font-size: .8rem;
+      padding: .35rem .7rem;
+      border-radius: 6px;
+      letter-spacing: .05em;
+    }
+
+    .about-text .section-desc { max-width: 100%; }
+
+    .feature-list {
+      list-style: none;
+      margin-top: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: .9rem;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: .8rem;
+      font-size: 1rem;
+      color: #2d4a35;
+      line-height: 1.6;
+    }
+    .feature-list .icon {
+      flex-shrink: 0;
+      width: 24px; height: 24px;
+      background: var(--light-green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--green);
+      font-size: .85rem;
+      margin-top: .1rem;
+    }
+
+    /* ── TOPICS ── */
+    .topics { background: var(--light-green); }
+
+    .topics-header { text-align: center; margin-bottom: 3rem; }
+    .topics-header .section-desc { margin: 0 auto; }
+
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .topic-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.8rem;
+      border: 1px solid #d1e8d8;
+      transition: transform .25s, box-shadow .25s, border-color .25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .topic-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+    .topic-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,107,60,.12); border-color: #a8d4b4; }
+    .topic-card:hover::after { transform: scaleX(1); }
+
+    .topic-emoji {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .topic-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--dark);
+      margin-bottom: .5rem;
+    }
+    .topic-desc {
+      font-size: .9rem;
+      color: #4a6550;
+      line-height: 1.7;
+    }
+    .topic-num {
+      position: absolute;
+      top: 1.2rem; right: 1.4rem;
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: rgba(26,107,60,.07);
+    }
+
+    /* ── TESTIMONIALS ── */
+    .testimonials { background: #fff; }
+    .testimonials-header { text-align: center; margin-bottom: 3rem; }
+
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .testi-card {
+      background: var(--cream);
+      border-radius: 14px;
+      padding: 2rem;
+      border-left: 4px solid var(--green);
+      position: relative;
+    }
+    .testi-quote {
+      font-size: 3rem;
+      color: var(--gold);
+      font-family: Georgia, serif;
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .testi-text {
+      font-size: .95rem;
+      color: #2d4a35;
+      line-height: 1.8;
+      margin-bottom: 1.2rem;
+    }
+    .testi-author {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+    }
+    .testi-avatar {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .testi-name { font-weight: 700; font-size: .95rem; color: var(--dark); }
+    .testi-role { font-size: .8rem; color: #7a9a80; }
+
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: .6rem; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, #0d1b0f 0%, #1a6b3c 60%, #0d3320 100%);
+      text-align: center;
+      padding: 6rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 15% 50%, rgba(212,160,23,.15) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(193,18,31,.1) 0%, transparent 50%);
+    }
+    .cta-section .container { position: relative; z-index: 2; }
+
+    .cta-title {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      color: #fff;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+    .cta-title span { color: var(--gold); }
+    .cta-desc {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,.7);
+      max-width: 580px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+    }
+
+    .cta-info {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+    }
+    .cta-info-item {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      color: rgba(255,255,255,.65);
+      font-size: .9rem;
+    }
+    .cta-info-item .dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* ── FAQ ── */
+    .faq { background: var(--cream); }
+    .faq-header { text-align: center; margin-bottom: 3rem; }
+
+    .faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: .8rem; }
+
+    .faq-item {
+      background: #fff;
+      border: 1px solid #d1e8d8;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 1.5rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--dark);
+      font-family: 'Noto Sans Bengali', sans-serif;
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      gap: 1rem;
+      transition: background .2s;
+    }
+    .faq-q:hover { background: var(--light-green); }
+    .faq-arrow { font-size: 1.1rem; color: var(--green); flex-shrink: 0; transition: transform .3s; }
+    .faq-item.open .faq-arrow { transform: rotate(180deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .3s;
+      font-size: .95rem;
+      color: #4a6550;
+      line-height: 1.8;
+    }
+    .faq-item.open .faq-a {
+      max-height: 300px;
+      padding: 0 1.5rem 1.4rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,.55);
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      font-size: .9rem;
+      line-height: 1.8;
+    }
+    footer .footer-brand {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 2rem;
+      background: rgba(13,27,15,0);
+      transition: background .4s, box-shadow .4s, padding .3s;
+    }
+    nav.scrolled {
+      background: rgba(13,27,15,.95);
+      box-shadow: 0 2px 24px rgba(0,0,0,.4);
+      padding: .7rem 2rem;
+      backdrop-filter: blur(12px);
+    }
+    .nav-brand {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      color: var(--gold);
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+    .nav-dl {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--gold);
+      color: #0d1b0f;
+      font-weight: 700;
+      font-size: .9rem;
+      padding: .5rem 1.3rem;
+      border-radius: 7px;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+    .nav-dl:hover { opacity: .85; }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 4px;
+      background: linear-gradient(90deg, var(--green), var(--gold), var(--red));
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .about-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-stats { gap: 1.5rem; }
+      nav { padding: .8rem 1.2rem; }
+    }
+
+    /* ── RATING SECTION ── */
+    .rating-section { background: #fff; }
+    .rating-header { text-align: center; margin-bottom: 2.8rem; }
+
+    .rating-overview {
+      display: flex;
+      align-items: center;
+      gap: 3rem;
+      background: var(--light-green);
+      border-radius: 20px;
+      padding: 2.5rem 3rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      border: 1px solid #c8e6d0;
+    }
+    .rating-big-score { text-align: center; min-width: 140px; }
+    .big-num {
+      font-family: 'Noto Serif Bengali', serif;
+      font-weight: 900;
+      font-size: 4rem;
+      color: var(--green);
+      line-height: 1;
+    }
+    .big-stars { font-size: 1.6rem; color: var(--gold); letter-spacing: 2px; margin: .3rem 0; }
+    .big-label { font-size: .85rem; color: #4a6550; font-weight: 600; }
+    .total-count { font-size: .8rem; color: #7a9a80; margin-top: .4rem; }
+
+    .rating-bars { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: .65rem; }
+    .rbar-row { display: flex; align-items: center; gap: .7rem; }
+    .rbar-label { font-size: .85rem; font-weight: 700; color: #4a6550; min-width: 36px; }
+    .rbar-track { flex: 1; height: 10px; background: #d1e8d8; border-radius: 99px; overflow: hidden; }
+    .rbar-fill { height: 100%; background: var(--gold); border-radius: 99px; transition: width 1s ease; }
+    .rbar-fill.r4 { background: #a3c93a; }
+    .rbar-fill.r3 { background: #f59e0b; }
+    .rbar-fill.r2 { background: #f97316; }
+    .rbar-fill.r1 { background: var(--red); }
+    .rbar-pct { font-size: .8rem; color: #4a6550; min-width: 32px; text-align: right; }
+
+    /* Form */
+    .feedback-form {
+      background: var(--cream);
+      border: 1px solid #d1e8d8;
+      border-radius: 20px;
+      padding: 2.5rem;
+      margin-bottom: 2.5rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .form-title { font-family: 'Noto Serif Bengali', serif; font-weight: 700; font-size: 1.2rem; color: var(--dark); margin-bottom: 1.2rem; }
+
+    .star-picker { display: flex; gap: .3rem; margin-bottom: .4rem; }
+    .sp-star {
+      font-size: 2.6rem;
+      color: #d1e8d8;
+      cursor: pointer;
+      transition: color .15s, transform .15s;
+      line-height: 1;
+      user-select: none;
+    }
+    .sp-star.hovered, .sp-star.selected { color: var(--gold); transform: scale(1.15); }
+    .star-label { font-size: .85rem; color: #7a9a80; margin-bottom: 1.2rem; min-height: 1.2em; }
+
+    .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .form-input {
+      flex: 1;
+      min-width: 160px;
+      padding: .75rem 1rem;
+      border: 1.5px solid #c8e6d0;
+      border-radius: 10px;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: .95rem;
+      color: var(--dark);
+      background: #fff;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .form-input:focus { border-color: var(--green); }
+    .form-textarea {
+      width: 100%;
+      padding: .75rem 1rem;
+      border: 1.5px solid #c8e6d0;
+      border-radius: 10px;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-size: .95rem;
+      color: var(--dark);
+      background: #fff;
+      outline: none;
+      resize: vertical;
+      transition: border-color .2s;
+      line-height: 1.7;
+    }
+    .form-textarea:focus { border-color: var(--green); }
+
+    .form-footer { display: flex; justify-content: space-between; align-items: center; margin-top: .8rem; flex-wrap: wrap; gap: .8rem; }
+    .char-count { font-size: .8rem; color: #7a9a80; }
+
+    .btn-submit {
+      background: linear-gradient(135deg, var(--green), var(--mid));
+      color: #fff;
+      font-family: 'Noto Sans Bengali', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: .7rem 1.8rem;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      transition: opacity .2s, transform .2s;
+      box-shadow: 0 4px 16px rgba(26,107,60,.25);
+    }
+    .btn-submit:hover { opacity: .9; transform: translateY(-2px); }
+    .btn-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+    .form-msg { margin-top: .8rem; font-size: .9rem; font-weight: 600; min-height: 1.4em; }
+    .form-msg.success { color: var(--green); }
+    .form-msg.error   { color: var(--red); }
+
+    /* Feed */
+    .feedback-feed { max-width: 720px; margin: 0 auto; }
+    .feed-title { font-family: 'Noto Serif Bengali', serif; font-weight: 700; font-size: 1.15rem; color: var(--dark); margin-bottom: 1.2rem; }
+
+    .feed-card {
+      background: var(--cream);
+      border: 1px solid #d1e8d8;
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--green);
+      animation: slideIn .4s ease both;
+    }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .feed-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; flex-wrap: wrap; gap: .5rem; }
+    .feed-author { display: flex; align-items: center; gap: .7rem; }
+    .feed-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1rem; color: #fff; flex-shrink: 0;
+    }
+    .feed-name { font-weight: 700; font-size: .95rem; color: var(--dark); }
+    .feed-role { font-size: .78rem; color: #7a9a80; }
+    .feed-stars { font-size: 1.05rem; color: var(--gold); letter-spacing: 1px; }
+    .feed-date { font-size: .75rem; color: #a0b8a8; }
+    .feed-text { font-size: .93rem; color: #2d4a35; line-height: 1.75; }
+    .feed-empty { text-align: center; color: #7a9a80; font-size: .95rem; padding: 2rem 0; }
+
+    /* scroll animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a class="nav-brand" href="#">বাংলা ব্যাকরণ গাইড</a>
+  <a class="nav-dl" href="https://drive.google.com/file/d/15BBDlYzPyD-J5_jp3YqzLBD8ghT80Ppy/view?usp=sharing" target="_blank" rel="noopener">
+    📥 ফ্রি ডাউনলোড
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+
+  <!-- floating letters -->
+  <script>
+    const letters = ['অ','আ','ক','খ','গ','ঘ','চ','ছ','ট','ঠ','ড','ণ','ত','থ','দ','ন','প','ফ','ব','ম','য','র','ল','শ','স','হ'];
+    document.addEventListener('DOMContentLoaded', () => {
+      letters.forEach((l, i) => {
+        const el = document.createElement('span');
+        el.className = 'float-letter';
+        el.textContent = l;
+        el.style.left = (Math.random() * 100) + 'vw';
+        el.style.fontSize = (60 + Math.random() * 120) + 'px';
+        el.style.animationDuration = (18 + Math.random() * 20) + 's';
+        el.style.animationDelay = (Math.random() * 18) + 's';
+        document.querySelector('.hero').appendChild(el);
+      });
+    });
+  </script>
+
+  <div class="hero-content">
+    <div class="badge">✦ সম্পূর্ণ বিনামূল্যে — কোনো নিবন্ধন নেই ✦</div>
+    <h1 class="hero-title">
+      বাংলা <span>ব্যাকরণ</span><br/>সম্পূর্ণ গাইড
+    </h1>
+    <p class="hero-author">✍️ লেখক: <strong>নাসিম শেখ</strong></p>
+    <p class="hero-subtitle">
+      বাংলা ভাষার শুদ্ধ ব্যবহার, সন্ধি-সমাস থেকে শুরু করে বাক্য গঠন পর্যন্ত — এক বইতে সব কিছু!
+      শিক্ষার্থী, শিক্ষক ও ভাষাপ্রেমীদের জন্য সর্বোত্তম রেফারেন্স।
+    </p>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">৫০+</div>
+        <div class="label">ব্যাকরণ অধ্যায়</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">৩০০+</div>
+        <div class="label">উদাহরণ ও অনুশীলন</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">১০ হাজার+</div>
+        <div class="label">পাঠক ডাউনলোড করেছেন</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">১০০%</div>
+        <div class="label">সম্পূর্ণ বিনামূল্যে</div>
+      </div>
+    </div>
+
+    <div class="hero-btns">
+      <a class="btn-primary" href="https://drive.google.com/file/d/15BBDlYzPyD-J5_jp3YqzLBD8ghT80Ppy/view?usp=sharing" target="_blank" rel="noopener">
+        📥 এখনই ডাউনলোড করুন
+      </a>
+      <a class="btn-secondary" href="#topics">
+        📚 বিষয়বস্তু দেখুন
+      </a>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <span>নিচে স্ক্রল করুন</span>
+    <span class="arrow">▼</span>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section class="about-band">
+  <div class="container about-inner">
+    <div class="book-visual reveal">
+      <div class="book-cover">
+        <div class="book-badge-free">বিনামূল্যে</div>
+        <div class="book-cover-title">বাংলা ব্যাকরণ<br/>সম্পূর্ণ গাইড</div>
+        <div class="book-cover-sub">✦ বাংলাদেশ ও পশ্চিমবঙ্গের পাঠ্যক্রম অনুযায়ী ✦</div>
+        <div style="color:rgba(255,255,255,.75);font-size:.92rem;margin-bottom:1.4rem;font-style:italic;">লেখক: <span style="color:var(--gold);font-weight:700;font-style:normal;">নাসিম শেখ</span></div>
+        <div class="book-cover-lines">
+          <div class="book-line"></div>
+          <div class="book-line"></div>
+          <div class="book-line"></div>
+        </div>
+        <div style="margin-top:2rem; display:flex; gap:.5rem; flex-wrap:wrap;">
+          <span style="background:rgba(212,160,23,.2);color:var(--gold);font-size:.8rem;padding:.3rem .7rem;border-radius:5px;">PDF বই</span>
+          <span style="background:rgba(255,255,255,.1);color:rgba(255,255,255,.7);font-size:.8rem;padding:.3rem .7rem;border-radius:5px;">বাংলা মাধ্যম</span>
+          <span style="background:rgba(193,18,31,.2);color:#ff6b6b;font-size:.8rem;padding:.3rem .7rem;border-radius:5px;">আপডেটেড সংস্করণ</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-text reveal">
+      <div class="section-tag">বইটি সম্পর্কে</div>
+      <h2 class="section-title">কেন এই বইটি<br/>অপরিহার্য?</h2>
+      <p class="section-desc">
+        এই বাংলা ব্যাকরণ গাইডটি বিশেষভাবে তৈরি করা হয়েছে যারা বাংলা ভাষাকে গভীরভাবে বুঝতে চান তাদের জন্য।
+        জটিল ব্যাকরণ বিষয়গুলো সহজ ভাষায়, প্রচুর উদাহরণ সহ ব্যাখ্যা করা হয়েছে।
+      </p>
+      <ul class="feature-list">
+        <li><span class="icon">✔</span> <span>সন্ধি, সমাস, কারক ও বিভক্তির সম্পূর্ণ তালিকা ও উদাহরণ</span></li>
+        <li><span class="icon">✔</span> <span>শুদ্ধ বানান ও উচ্চারণের বিস্তারিত নিয়মকানুন</span></li>
+        <li><span class="icon">✔</span> <span>বাক্য বিশ্লেষণ ও রূপান্তরের সহজ পদ্ধতি</span></li>
+        <li><span class="icon">✔</span> <span>SSC, HSC ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার উপযোগী</span></li>
+        <li><span class="icon">✔</span> <span>প্রতিটি অধ্যায়ে অনুশীলন প্রশ্ন ও উত্তর</span></li>
+        <li><span class="icon">✔</span> <span>চাকরির পরীক্ষায় আসা গুরুত্বপূর্ণ প্রশ্নের সমাহার</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- TOPICS -->
+<section class="topics" id="topics">
+  <div class="container">
+    <div class="topics-header reveal">
+      <div class="section-tag">বিষয়বস্তু</div>
+      <h2 class="section-title">বইতে যা যা আছে</h2>
+      <p class="section-desc">প্রাথমিক থেকে উচ্চতর স্তর পর্যন্ত বাংলা ব্যাকরণের প্রতিটি গুরুত্বপূর্ণ বিষয় একটি বইতে।</p>
+    </div>
+
+    <div class="topics-grid">
+      <div class="topic-card reveal">
+        <span class="topic-num">০১</span>
+        <span class="topic-emoji">🔤</span>
+        <div class="topic-title">বর্ণ ও ধ্বনি</div>
+        <p class="topic-desc">স্বরবর্ণ, ব্যঞ্জনবর্ণ, যুক্তবর্ণ এবং ধ্বনির শ্রেণীবিভাগ সহজ উদাহরণে বোঝানো হয়েছে।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০২</span>
+        <span class="topic-emoji">🔗</span>
+        <div class="topic-title">সন্ধি</div>
+        <p class="topic-desc">স্বর সন্ধি, ব্যঞ্জন সন্ধি ও বিসর্গ সন্ধির সকল নিয়ম ও শতাধিক উদাহরণ।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০৩</span>
+        <span class="topic-emoji">🧩</span>
+        <div class="topic-title">সমাস</div>
+        <p class="topic-desc">দ্বন্দ্ব, কর্মধারয়, তৎপুরুষ সহ সকল সমাসের বিস্তারিত আলোচনা ও বিগ্রহ পদ্ধতি।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০৪</span>
+        <span class="topic-emoji">📝</span>
+        <div class="topic-title">শব্দ ও পদ</div>
+        <p class="topic-desc">বিশেষ্য, বিশেষণ, ক্রিয়া, সর্বনাম, অব্যয় — প্রতিটি পদের পরিচয় ও প্রয়োগ।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০৫</span>
+        <span class="topic-emoji">🎯</span>
+        <div class="topic-title">কারক ও বিভক্তি</div>
+        <p class="topic-desc">কর্তা, কর্ম, করণ, সম্প্রদান, অপাদান ও অধিকরণ কারকের সম্পূর্ণ ব্যাখ্যা।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০৬</span>
+        <span class="topic-emoji">📖</span>
+        <div class="topic-title">বাক্য ও বাক্য রূপান্তর</div>
+        <p class="topic-desc">সরল, জটিল, যৌগিক বাক্যের গঠন এবং এক ধরনের বাক্য থেকে অন্য ধরনে রূপান্তর।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০৭</span>
+        <span class="topic-emoji">✍️</span>
+        <div class="topic-title">শুদ্ধ বানান</div>
+        <p class="topic-desc">বাংলা একাডেমির নিয়ম অনুযায়ী বানানের ৫০০+ সাধারণ ভুল ও শুদ্ধ রূপ।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০৮</span>
+        <span class="topic-emoji">🔄</span>
+        <div class="topic-title">ক্রিয়া ও ধাতু</div>
+        <p class="topic-desc">মূল ধাতু, সাধিত ধাতু, প্রযোজক ক্রিয়া এবং ক্রিয়ার কাল-পক্ষ-পুরুষ বিশ্লেষণ।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">০৯</span>
+        <span class="topic-emoji">💬</span>
+        <div class="topic-title">উপসর্গ ও প্রত্যয়</div>
+        <p class="topic-desc">বাংলা, সংস্কৃত ও বিদেশী উপসর্গ এবং কৃৎ-তদ্ধিত প্রত্যয়ের পূর্ণ তালিকা।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">১০</span>
+        <span class="topic-emoji">🌟</span>
+        <div class="topic-title">বাগধারা ও প্রবাদ</div>
+        <p class="topic-desc">পরীক্ষায় বারবার আসা গুরুত্বপূর্ণ বাগধারা ও বাংলা প্রবাদের অর্থ ও ব্যবহার।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">১১</span>
+        <span class="topic-emoji">🔍</span>
+        <div class="topic-title">বিরাম চিহ্ন</div>
+        <p class="topic-desc">দাঁড়ি, কমা, সেমিকোলন সহ সকল বিরাম চিহ্নের সঠিক ব্যবহারের নিয়ম ও উদাহরণ।</p>
+      </div>
+      <div class="topic-card reveal">
+        <span class="topic-num">১২</span>
+        <span class="topic-emoji">🏆</span>
+        <div class="topic-title">পরীক্ষার প্রশ্নোত্তর</div>
+        <p class="topic-desc">SSC, HSC, BCS ও বিশ্ববিদ্যালয় ভর্তি পরীক্ষার বিগত বছরের গুরুত্বপূর্ণ প্রশ্ন।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-tag">পাঠকদের মতামত</div>
+      <h2 class="section-title">তারা কী বলছেন?</h2>
+      <p class="section-desc" style="margin:0 auto;">হাজার হাজার শিক্ষার্থী ও ভাষাপ্রেমী এই বইটি ব্যবহার করে উপকৃত হয়েছেন।</p>
+    </div>
+
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">এই বইটি পড়ার পর বাংলা ব্যাকরণ নিয়ে আমার ভয় কেটে গেছে! সন্ধি ও সমাসের জটিল নিয়মগুলো এতটাই সহজভাবে ব্যাখ্যা করা হয়েছে যে মুহূর্তেই বুঝে ফেলা যায়।</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #1a6b3c;">র</div>
+          <div>
+            <div class="testi-name">রাহেলা বেগম</div>
+            <div class="testi-role">SSC পরীক্ষার্থী, ঢাকা</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">BCS প্রস্তুতিতে এই বইটি আমার জন্য সোনার খনি হয়ে উঠেছে। বাগধারা ও শুদ্ধ বানানের যে সংকলন দেওয়া হয়েছে তা অতুলনীয়। বিনামূল্যে এত মূল্যবান বই পাওয়া সত্যিই অসাধারণ!</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #c1121f;">ম</div>
+          <div>
+            <div class="testi-name">মোহাম্মদ ইমরান</div>
+            <div class="testi-role">BCS প্রস্তুতিরত, চট্টগ্রাম</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">আমি একজন বাংলা শিক্ষক। ক্লাসে পড়ানোর সময় এই বইটি রেফারেন্স হিসেবে ব্যবহার করি। এতে যে পরিমাণ উদাহরণ দেওয়া আছে তা ছাত্রছাত্রীদের বোঝাতে দারুণ কাজে আসে।</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #d4a017; color:#0d1b0f;">স</div>
+          <div>
+            <div class="testi-name">সুমাইয়া আক্তার</div>
+            <div class="testi-role">বাংলা শিক্ষক, রাজশাহী</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">বিশ্ববিদ্যালয় ভর্তি পরীক্ষার জন্য বাংলার প্রস্তুতি নিতে গিয়ে এই বইটি খুঁজে পেয়েছিলাম। কারক ও বিভক্তির অংশটি আমার পরীক্ষায় সরাসরি কাজে লেগেছে!</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #2d5a3d;">ত</div>
+          <div>
+            <div class="testi-name">তানভীর হোসেন</div>
+            <div class="testi-role">বিশ্ববিদ্যালয় শিক্ষার্থী, ময়মনসিংহ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">প্রবাসে থেকে আমার সন্তানকে বাংলা ব্যাকরণ শেখাতে গিয়ে এই বইটি পেয়েছি। ছবিসহ সহজ ব্যাখ্যা থাকায় ছোটরাও সহজে বুঝতে পারে। অসংখ্য ধন্যবাদ।</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #8b5cf6;">ন</div>
+          <div>
+            <div class="testi-name">নাজমুন নাহার</div>
+            <div class="testi-role">প্রবাসী অভিভাবক, লন্ডন</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card reveal">
+        <div class="stars">★★★★★</div>
+        <div class="testi-quote">"</div>
+        <p class="testi-text">শুধু বাংলাদেশ নয়, পশ্চিমবঙ্গের পাঠ্যক্রমও কভার করে এই বই। দুই বাংলার শিক্ষার্থীদের জন্য এটি একটি অমূল্য সম্পদ। ডাউনলোড করতে এক সেকেন্ডও দেরি করবেন না।</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background: #e55c3a;">প</div>
+          <div>
+            <div class="testi-name">পিয়া সরকার</div>
+            <div class="testi-role">স্নাতকোত্তর শিক্ষার্থী, কলকাতা</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="faq-header reveal">
+      <div class="section-tag">প্রশ্নোত্তর</div>
+      <h2 class="section-title">সচরাচর জিজ্ঞাসা</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          বইটি কি সত্যিই সম্পূর্ণ বিনামূল্যে?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">হ্যাঁ, একদম সম্পূর্ণ বিনামূল্যে! ডাউনলোড করতে কোনো নিবন্ধন, ক্রেডিট কার্ড বা পেমেন্টের প্রয়োজন নেই। শুধু লিংকে ক্লিক করুন এবং PDF টি সরাসরি ডাউনলোড করুন।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          এই বইটি কোন শ্রেণীর শিক্ষার্থীদের জন্য উপযুক্ত?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">এই বইটি ষষ্ঠ থেকে দ্বাদশ শ্রেণীর শিক্ষার্থী, বিশ্ববিদ্যালয় ভর্তিচ্ছু, BCS ও অন্যান্য প্রতিযোগিতামূলক পরীক্ষার প্রস্তুতিরত সকলের জন্য উপযুক্ত। এমনকি যে কেউ বাংলা ভাষা ভালোভাবে শিখতে চান তিনিও উপকৃত হবেন।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          মোবাইলে পড়া যাবে কি?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">অবশ্যই! PDF ফরম্যাটে হওয়ায় যেকোনো স্মার্টফোন, ট্যাবলেট, ল্যাপটপ বা কম্পিউটারে পড়া যাবে। Adobe Reader, Google Drive বা যেকোনো PDF রিডার অ্যাপ দিয়ে পড়তে পারবেন।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          বইটি কি সর্বশেষ বাংলা একাডেমির নিয়ম অনুসরণ করে?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">হ্যাঁ, বইটিতে বাংলা একাডেমির প্রমিত বাংলা ব্যাকরণ ও বানানের নিয়ম অনুসরণ করা হয়েছে। সর্বশেষ পরিমার্জিত নিয়মগুলো অন্তর্ভুক্ত করা হয়েছে।</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          BCS পরীক্ষার জন্য এই বই কতটা কার্যকর?
+          <span class="faq-arrow">▼</span>
+        </button>
+        <div class="faq-a">অত্যন্ত কার্যকর! বইতে বিগত বছরের BCS প্রিলিমিনারি পরীক্ষায় আসা বাংলা ব্যাকরণের প্রশ্নগুলো বিশ্লেষণ করে গুরুত্বপূর্ণ বিষয়গুলো চিহ্নিত করা হয়েছে। শুদ্ধ বানান, বাগধারা, সন্ধি-সমাসের বিশেষ সংকলন রয়েছে।</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RATING & FEEDBACK -->
+<section class="rating-section" id="rating">
+  <div class="container">
+    <div class="rating-header reveal">
+      <div class="section-tag">আপনার মতামত</div>
+      <h2 class="section-title">রেটিং ও মন্তব্য দিন</h2>
+      <p class="section-desc" style="margin:0 auto;">এই বইটি পড়ে আপনার অভিজ্ঞতা শেয়ার করুন — আপনার মতামত আমাদের অনুপ্রাণিত করে।</p>
+    </div>
+
+    <!-- Overall Stats -->
+    <div class="rating-overview reveal">
+      <div class="rating-big-score">
+        <div class="big-num" id="avgScore">৪.৮</div>
+        <div class="big-stars" id="avgStars">★★★★★</div>
+        <div class="big-label">গড় রেটিং</div>
+        <div class="total-count" id="totalCount">মোট <span id="countNum">৬</span> জন রেটিং দিয়েছেন</div>
+      </div>
+      <div class="rating-bars" id="ratingBars">
+        <div class="rbar-row"><span class="rbar-label">৫ ★</span><div class="rbar-track"><div class="rbar-fill" id="bar5" style="width:83%"></div></div><span class="rbar-pct" id="pct5">৮৩%</span></div>
+        <div class="rbar-row"><span class="rbar-label">৪ ★</span><div class="rbar-track"><div class="rbar-fill r4" id="bar4" style="width:12%"></div></div><span class="rbar-pct" id="pct4">১২%</span></div>
+        <div class="rbar-row"><span class="rbar-label">৩ ★</span><div class="rbar-track"><div class="rbar-fill r3" id="bar3" style="width:5%"></div></div><span class="rbar-pct" id="pct3">৫%</span></div>
+        <div class="rbar-row"><span class="rbar-label">২ ★</span><div class="rbar-track"><div class="rbar-fill r2" id="bar2" style="width:0%"></div></div><span class="rbar-pct" id="pct2">০%</span></div>
+        <div class="rbar-row"><span class="rbar-label">১ ★</span><div class="rbar-track"><div class="rbar-fill r1" id="bar1" style="width:0%"></div></div><span class="rbar-pct" id="pct1">০%</span></div>
+      </div>
+    </div>
+
+    <!-- Submit Form -->
+    <div class="feedback-form reveal" id="feedbackForm">
+      <div class="form-title">⭐ আপনার রেটিং দিন</div>
+      <div class="star-picker" id="starPicker">
+        <span class="sp-star" data-v="1">★</span>
+        <span class="sp-star" data-v="2">★</span>
+        <span class="sp-star" data-v="3">★</span>
+        <span class="sp-star" data-v="4">★</span>
+        <span class="sp-star" data-v="5">★</span>
+      </div>
+      <div class="star-label" id="starLabel">তারা নির্বাচন করুন</div>
+      <div class="form-row">
+        <input class="form-input" id="fbName" type="text" placeholder="আপনার নাম (ঐচ্ছিক)" maxlength="40"/>
+        <input class="form-input" id="fbRole" type="text" placeholder="পেশা / শ্রেণী (যেমন: SSC শিক্ষার্থী)" maxlength="50"/>
+      </div>
+      <textarea class="form-textarea" id="fbText" placeholder="বইটি সম্পর্কে আপনার মন্তব্য লিখুন…" maxlength="300" rows="4"></textarea>
+      <div class="form-footer">
+        <span class="char-count"><span id="charLeft">৩০০</span> অক্ষর বাকি</span>
+        <button class="btn-submit" id="submitBtn" onclick="submitFeedback()">মন্তব্য জমা দিন ➜</button>
+      </div>
+      <div class="form-msg" id="formMsg"></div>
+    </div>
+
+    <!-- Submitted Feedback Feed -->
+    <div class="feedback-feed reveal" id="feedbackFeed">
+      <div class="feed-title">💬 পাঠকদের সাম্প্রতিক মন্তব্য</div>
+      <div id="feedList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <div class="reveal">
+      <div class="badge" style="background:rgba(212,160,23,.15);border-color:rgba(212,160,23,.4);">🎁 সম্পূর্ণ বিনামূল্যে</div>
+      <h2 class="cta-title">আর দেরি না করে<br/><span>এখনই ডাউনলোড করুন!</span></h2>
+      <p class="cta-desc">
+        বাংলা ভাষাকে ভালোবাসুন, শুদ্ধভাবে লিখুন। আজই এই অসাধারণ গাইড বইটি ডাউনলোড করুন এবং বাংলা ব্যাকরণে দক্ষতা অর্জন করুন।
+      </p>
+      <div class="cta-info">
+        <div class="cta-info-item"><div class="dot"></div>PDF ফরম্যাট</div>
+        <div class="cta-info-item"><div class="dot"></div>সম্পূর্ণ বিনামূল্যে</div>
+        <div class="cta-info-item"><div class="dot"></div>কোনো সাইন-আপ নেই</div>
+        <div class="cta-info-item"><div class="dot"></div>তাৎক্ষণিক ডাউনলোড</div>
+      </div>
+      <a class="btn-primary" style="font-size:1.15rem;padding:1rem 2.8rem;" href="https://drive.google.com/file/d/15BBDlYzPyD-J5_jp3YqzLBD8ghT80Ppy/view?usp=sharing" target="_blank" rel="noopener">
+        📥 বিনামূল্যে PDF ডাউনলোড করুন
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">বাংলা ব্যাকরণ গাইড</div>
+  <p>বাংলা ভাষাকে ভালোবাসি, শুদ্ধভাবে ব্যবহার করি।</p>
+  <p style="margin-top:.5rem">© ২০২৫ · সকল শিক্ষার্থীর জন্য বিনামূল্যে উপলব্ধ</p>
+</footer>
+
+<script>
+  // Sticky nav
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // FAQ toggle
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (Array.from(e.target.parentNode.children).indexOf(e.target) * 0.07) + 's';
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── RATING & FEEDBACK SYSTEM ── */
+  const STORAGE_KEY = 'bangla_grammar_feedback_v1';
+  const starLabels = ['', 'হতাশাজনক 😞', 'মোটামুটি 😐', 'ভালো 😊', 'খুব ভালো 😄', 'অসাধারণ! 🌟'];
+  const avatarColors = ['#1a6b3c','#c1121f','#d4a017','#2d5a3d','#8b5cf6','#e55c3a','#0ea5e9','#ec4899'];
+  let selectedRating = 0;
+
+  // Default seed entries
+  const seedEntries = [
+    { name: 'রাহেলা বেগম', role: 'SSC পরীক্ষার্থী', rating: 5, text: 'এই বইটি পড়ার পর ব্যাকরণ নিয়ে ভয় কেটে গেছে!', date: '১৫ মে, ২০২৫' },
+    { name: 'মোহাম্মদ ইমরান', role: 'BCS প্রস্তুতিরত', rating: 5, text: 'BCS প্রস্তুতিতে এই বইটি আমার জন্য সোনার খনি।', date: '৮ মে, ২০২৫' },
+    { name: 'সুমাইয়া আক্তার', role: 'বাংলা শিক্ষক', rating: 5, text: 'ক্লাসে রেফারেন্স হিসেবে ব্যবহার করি। দারুণ কাজে আসে।', date: '২ মে, ২০২৫' },
+  ];
+
+  function loadEntries() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || seedEntries; }
+    catch { return seedEntries; }
+  }
+  function saveEntries(entries) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(entries)); } catch {}
+  }
+
+  function toBanglaDigits(n) {
+    return String(n).replace(/[0-9]/g, d => '০১২৩৪৫৬৭৮৯'[d]);
+  }
+
+  function updateStats(entries) {
+    const counts = [0,0,0,0,0,0]; // index 1-5
+    entries.forEach(e => counts[e.rating]++);
+    const total = entries.length;
+    const sum = entries.reduce((a,e) => a + e.rating, 0);
+    const avg = total ? (sum / total).toFixed(1) : '০';
+
+    document.getElementById('avgScore').textContent = toBanglaDigits(avg);
+    document.getElementById('countNum').textContent = toBanglaDigits(total);
+
+    const fullStars = Math.round(parseFloat(avg));
+    document.getElementById('avgStars').textContent = '★'.repeat(fullStars) + '☆'.repeat(5 - fullStars);
+
+    for (let s = 1; s <= 5; s++) {
+      const pct = total ? Math.round((counts[s] / total) * 100) : 0;
+      document.getElementById('bar' + s).style.width = pct + '%';
+      document.getElementById('pct' + s).textContent = toBanglaDigits(pct) + '%';
+    }
+  }
+
+  function renderFeed(entries) {
+    const list = document.getElementById('feedList');
+    if (!entries.length) {
+      list.innerHTML = '<div class="feed-empty">এখনো কোনো মন্তব্য নেই। প্রথম মন্তব্যটি আপনিই করুন!</div>';
+      return;
+    }
+    list.innerHTML = [...entries].reverse().map((e, i) => {
+      const initial = (e.name || 'অ')[0];
+      const color = avatarColors[i % avatarColors.length];
+      const stars = '★'.repeat(e.rating) + '☆'.repeat(5 - e.rating);
+      return `
+        <div class="feed-card">
+          <div class="feed-top">
+            <div class="feed-author">
+              <div class="feed-avatar" style="background:${color}">${initial}</div>
+              <div>
+                <div class="feed-name">${e.name || 'অজ্ঞাত পাঠক'}</div>
+                ${e.role ? `<div class="feed-role">${e.role}</div>` : ''}
+              </div>
+            </div>
+            <div style="text-align:right">
+              <div class="feed-stars">${stars}</div>
+              <div class="feed-date">${e.date || ''}</div>
+            </div>
+          </div>
+          ${e.text ? `<div class="feed-text">${e.text}</div>` : ''}
+        </div>`;
+    }).join('');
+  }
+
+  // Star picker interaction
+  const stars = document.querySelectorAll('.sp-star');
+  stars.forEach(s => {
+    s.addEventListener('mouseenter', () => {
+      const v = +s.dataset.v;
+      stars.forEach(x => x.classList.toggle('hovered', +x.dataset.v <= v));
+      document.getElementById('starLabel').textContent = starLabels[v];
+    });
+    s.addEventListener('mouseleave', () => {
+      stars.forEach(x => x.classList.remove('hovered'));
+      document.getElementById('starLabel').textContent = selectedRating ? starLabels[selectedRating] : 'তারা নির্বাচন করুন';
+    });
+    s.addEventListener('click', () => {
+      selectedRating = +s.dataset.v;
+      stars.forEach(x => {
+        x.classList.remove('hovered');
+        x.classList.toggle('selected', +x.dataset.v <= selectedRating);
+      });
+      document.getElementById('starLabel').textContent = starLabels[selectedRating];
+    });
+  });
+
+  // Char counter
+  document.getElementById('fbText').addEventListener('input', function() {
+    const left = 300 - this.value.length;
+    document.getElementById('charLeft').textContent = toBanglaDigits(left);
+  });
+
+  // Submit
+  function submitFeedback() {
+    const msg = document.getElementById('formMsg');
+    if (!selectedRating) {
+      msg.textContent = '⚠️ অনুগ্রহ করে একটি রেটিং (তারা) নির্বাচন করুন।';
+      msg.className = 'form-msg error'; return;
+    }
+    const text = document.getElementById('fbText').value.trim();
+    if (!text) {
+      msg.textContent = '⚠️ অনুগ্রহ করে একটি মন্তব্য লিখুন।';
+      msg.className = 'form-msg error'; return;
+    }
+
+    const now = new Date();
+    const banglaMonths = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+    const dateStr = toBanglaDigits(now.getDate()) + ' ' + banglaMonths[now.getMonth()] + ', ' + toBanglaDigits(now.getFullYear());
+
+    const entry = {
+      name: document.getElementById('fbName').value.trim() || 'অজ্ঞাত পাঠক',
+      role: document.getElementById('fbRole').value.trim(),
+      rating: selectedRating,
+      text,
+      date: dateStr
+    };
+
+    const btn = document.getElementById('submitBtn');
+    btn.disabled = true;
+    btn.textContent = 'জমা হচ্ছে…';
+
+    setTimeout(() => {
+      const entries = loadEntries();
+      entries.push(entry);
+      saveEntries(entries);
+      updateStats(entries);
+      renderFeed(entries);
+
+      // Reset form
+      document.getElementById('fbName').value = '';
+      document.getElementById('fbRole').value = '';
+      document.getElementById('fbText').value = '';
+      document.getElementById('charLeft').textContent = '৩০০';
+      selectedRating = 0;
+      stars.forEach(x => x.classList.remove('selected'));
+      document.getElementById('starLabel').textContent = 'তারা নির্বাচন করুন';
+      msg.textContent = '✅ আপনার মন্তব্য সফলভাবে জমা হয়েছে! ধন্যবাদ।';
+      msg.className = 'form-msg success';
+      btn.disabled = false;
+      btn.textContent = 'মন্তব্য জমা দিন ➜';
+
+      document.getElementById('feedbackFeed').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 600);
+  }
+
+  // Init on load
+  const initEntries = loadEntries();
+  updateStats(initEntries);
+  renderFeed(initEntries);
+</script>
+</body>
+</html>
